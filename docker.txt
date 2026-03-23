@@ -1,0 +1,37 @@
+sudo yum update -y 
+
+sudo yum install docker -y 
+
+sudo systemctl start docker 
+
+sudo systemctl enable docker
+
+docker --version 
+
+sudo docker run hello-world 
+
+
+
+mkdir webapp 
+cd webapp 
+
+echo "<html><body><h1>Hello from EC2 Docker Web App</h1></body></html>" > 
+index.html 
+
+cat index.html 
+
+
+echo "FROM httpd:latest" > Dockerfile 
+echo "COPY . /usr/local/apache2/htdocs/" >> Dockerfile 
+
+cat Dockerfile 
+
+sudo docker build -t mywebapp .
+
+sudo docker run -d -p 80:80 --name webcontainer mywebapp 
+
+sudo docker ps 
+
+Security Group update - inbound rules.
+
+http://EC2_PUBLIC_IP 
